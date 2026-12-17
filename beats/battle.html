@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BEATS BATTLE｜MAJOR WEST</title>
+<style>
+html,body{margin:0;height:100%;background:#0B0B0C;color:#F2F2F0;font-family:"Hiragino Sans","Noto Sans CJK JP",sans-serif;overflow:hidden}
+#s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#s img{width:128px;image-rendering:pixelated}
+#s b{font-size:44px;font-weight:900;color:#C6FF3D;letter-spacing:.04em;line-height:1}
+#s i{font-style:normal;font-size:44px;font-weight:900;line-height:1}
+#s p{margin:14px 0 0;font-size:13px;color:#9A9A96;letter-spacing:.2em;animation:k 1s steps(2) infinite}
+@keyframes k{50%{opacity:.2}}
+</style></head><body>
+<div id="s"><img src="vs_battle.png" alt=""><b>BEATS</b><i>BATTLE</i><p>LOADING…</p></div>
+<script>
+{
+// ビーツバトル演出：本体（演出＋データ）はMAJOR WESTのGASから取得して表示する
+const GAS='https://script.google.com/macros/s/AKfycbzYJIfAlfeQyIyvJmwqxQ2KU7UD2wVM7NtHBmHiY-hQn9ip0RqQc_VOLaPw4Qb_-m31/exec';
+const h=location.hash.slice(1).split('.'), id=h[0]||'demo', side=h[1]==='b'?'b':'a';
+const msg=t=>{document.querySelector('#s p').textContent=t;document.querySelector('#s p').style.animation='none';};
+fetch(GAS+'?battle='+encodeURIComponent(id)+'&s='+side+'&fmt=json')
+  .then(r=>r.json())
+  .then(d=>{ if(!d||!d.html) throw 0; document.open(); document.write(d.html); document.close(); })
+  .catch(()=>msg('このバトルは見つからへんかった'));
+}
+</script></body></html>
